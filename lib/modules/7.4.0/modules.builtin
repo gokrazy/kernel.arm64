@@ -16,6 +16,7 @@ kernel/fs/nfs/nfs.ko
 kernel/fs/nfs/nfsv3.ko
 kernel/fs/nfs/nfsv4.ko
 kernel/fs/nfs/filelayout/nfs_layout_nfsv41_files.ko
+kernel/fs/nfs/blocklayout/blocklayoutdriver.ko
 kernel/fs/nfs/flexfilelayout/nfs_layout_flexfiles.ko
 kernel/fs/exportfs/exportfs.ko
 kernel/fs/lockd/lockd.ko
@@ -32,7 +33,6 @@ kernel/crypto/crypto_algapi.ko
 kernel/crypto/aead.ko
 kernel/crypto/geniv.ko
 kernel/crypto/crypto_skcipher.ko
-kernel/crypto/bpf_crypto_skcipher.ko
 kernel/crypto/echainiv.ko
 kernel/crypto/crypto_hash.ko
 kernel/crypto/akcipher.ko
@@ -111,8 +111,6 @@ kernel/drivers/irqchip/irq-stm32mp-exti.ko
 kernel/drivers/irqchip/irq-meson-gpio.ko
 kernel/drivers/irqchip/qcom-pdc.ko
 kernel/drivers/irqchip/irq-qcom-mpm.ko
-kernel/drivers/irqchip/irq-ti-sci-intr.ko
-kernel/drivers/irqchip/irq-ti-sci-inta.ko
 kernel/drivers/bus/brcmstb_gisb.ko
 kernel/drivers/bus/stm32_rifsc.ko
 kernel/drivers/bus/stm32_etzpc.ko
@@ -190,6 +188,7 @@ kernel/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.ko
 kernel/drivers/pinctrl/mediatek/pinctrl-moore.ko
 kernel/drivers/pinctrl/mediatek/pinctrl-paris.ko
 kernel/drivers/pinctrl/mediatek/pinctrl-mt2712.ko
+kernel/drivers/pinctrl/mediatek/pinctrl-mt6735.ko
 kernel/drivers/pinctrl/mediatek/pinctrl-mt6765.ko
 kernel/drivers/pinctrl/mediatek/pinctrl-mt6779.ko
 kernel/drivers/pinctrl/mediatek/pinctrl-mt6795.ko
@@ -240,6 +239,7 @@ kernel/drivers/pinctrl/qcom/pinctrl-ipq9650.ko
 kernel/drivers/pinctrl/qcom/pinctrl-kaanapali.ko
 kernel/drivers/pinctrl/qcom/pinctrl-maili.ko
 kernel/drivers/pinctrl/qcom/pinctrl-msm8916.ko
+kernel/drivers/pinctrl/qcom/pinctrl-msm8952.ko
 kernel/drivers/pinctrl/qcom/pinctrl-msm8953.ko
 kernel/drivers/pinctrl/qcom/pinctrl-msm8976.ko
 kernel/drivers/pinctrl/qcom/pinctrl-msm8994.ko
@@ -389,7 +389,6 @@ kernel/drivers/clk/imx/clk-imx-lpcg-scu.ko
 kernel/drivers/clk/imx/clk-imx-acm.ko
 kernel/drivers/clk/imx/clk-imx8ulp.ko
 kernel/drivers/clk/imx/clk-imx8ulp-sim-lpav.ko
-kernel/drivers/clk/keystone/sci-clk.ko
 kernel/drivers/clk/keystone/syscon-clk.ko
 kernel/drivers/clk/mediatek/clk-mtk.ko
 kernel/drivers/clk/mediatek/clk-pll.ko
@@ -589,6 +588,7 @@ kernel/drivers/clk/qcom/gcc-ipq8074.ko
 kernel/drivers/clk/qcom/gcc-ipq9574.ko
 kernel/drivers/clk/qcom/gcc-ipq9650.ko
 kernel/drivers/clk/qcom/gcc-msm8916.ko
+kernel/drivers/clk/qcom/gcc-msm8952.ko
 kernel/drivers/clk/qcom/gcc-msm8953.ko
 kernel/drivers/clk/qcom/gcc-msm8976.ko
 kernel/drivers/clk/qcom/gcc-msm8994.ko
@@ -611,13 +611,9 @@ kernel/drivers/clk/qcom/gcc-sc7180.ko
 kernel/drivers/clk/qcom/gcc-sc7280.ko
 kernel/drivers/clk/qcom/gcc-sc8180x.ko
 kernel/drivers/clk/qcom/gcc-sc8280xp.ko
-kernel/drivers/clk/qcom/dispcc-sdm845.ko
 kernel/drivers/clk/qcom/gcc-sdm660.ko
 kernel/drivers/clk/qcom/gcc-sdm845.ko
-kernel/drivers/clk/qcom/gpucc-sdm845.ko
-kernel/drivers/clk/qcom/videocc-sdm845.ko
 kernel/drivers/clk/qcom/gcc-sdx75.ko
-kernel/drivers/clk/qcom/dispcc-sm8250.ko
 kernel/drivers/clk/qcom/gcc-sm4450.ko
 kernel/drivers/clk/qcom/gcc-sm6115.ko
 kernel/drivers/clk/qcom/gcc-sm6125.ko
@@ -632,11 +628,8 @@ kernel/drivers/clk/qcom/gcc-sm8550.ko
 kernel/drivers/clk/qcom/gcc-sm8650.ko
 kernel/drivers/clk/qcom/gcc-sm8750.ko
 kernel/drivers/clk/qcom/gcc-milos.ko
-kernel/drivers/clk/qcom/gpucc-sm8150.ko
-kernel/drivers/clk/qcom/gpucc-sm8250.ko
 kernel/drivers/clk/qcom/tcsrcc-sm8550.ko
 kernel/drivers/clk/qcom/tcsrcc-sm8650.ko
-kernel/drivers/clk/qcom/videocc-sm8250.ko
 kernel/drivers/clk/qcom/hfpll.ko
 kernel/drivers/clk/renesas/rcar-usb2-clock-sel.ko
 kernel/drivers/clk/samsung/clk-exynos-audss.ko
@@ -674,9 +667,6 @@ kernel/drivers/dma/tegra20-apb-dma.ko
 kernel/drivers/dma/qcom/bam_dma.ko
 kernel/drivers/dma/qcom/hdma_mgmt.ko
 kernel/drivers/dma/qcom/hdma.ko
-kernel/drivers/dma/ti/k3-udma.ko
-kernel/drivers/dma/ti/k3-udma-glue.ko
-kernel/drivers/dma/ti/k3-psil-lib.ko
 kernel/drivers/soc/aspeed/aspeed-lpc-ctrl.ko
 kernel/drivers/soc/aspeed/aspeed-lpc-snoop.ko
 kernel/drivers/soc/aspeed/aspeed-uart-routing.ko
@@ -707,7 +697,7 @@ kernel/drivers/soc/renesas/rz-sysc.ko
 kernel/drivers/soc/rockchip/io-domain.ko
 kernel/drivers/soc/samsung/exynos_chipid.ko
 kernel/drivers/soc/samsung/exynos-usi.ko
-kernel/drivers/soc/ti/k3-ringacc.ko
+kernel/drivers/soc/st/stm32mp2-syscfg.ko
 kernel/drivers/pmdomain/amlogic/meson-ee-pwrc.ko
 kernel/drivers/pmdomain/amlogic/meson-secure-pwrc.ko
 kernel/drivers/pmdomain/arm/scmi_perf_domain.ko
@@ -725,7 +715,6 @@ kernel/drivers/pmdomain/qcom/rpmpd.ko
 kernel/drivers/pmdomain/qcom/rpmhpd.ko
 kernel/drivers/pmdomain/sunxi/sun20i-ppu.ko
 kernel/drivers/pmdomain/sunxi/sun55i-pck600.ko
-kernel/drivers/pmdomain/ti/ti_sci_pm_domains.ko
 kernel/drivers/virtio/virtio.ko
 kernel/drivers/virtio/virtio_ring.ko
 kernel/drivers/virtio/virtio_pci_modern_dev.ko
@@ -770,6 +759,7 @@ kernel/drivers/regulator/raa215300.ko
 kernel/drivers/regulator/rk808-regulator.ko
 kernel/drivers/regulator/rohm-regulator.ko
 kernel/drivers/regulator/s2mps11.ko
+kernel/drivers/regulator/sgm3804-regulator.ko
 kernel/drivers/regulator/sun20i-regulator.ko
 kernel/drivers/regulator/tps65219-regulator.ko
 kernel/drivers/regulator/uniphier-regulator.ko
@@ -786,7 +776,6 @@ kernel/drivers/reset/reset-qcom-aoss.ko
 kernel/drivers/reset/reset-raspberrypi.ko
 kernel/drivers/reset/reset-rzg2l-usbphy-ctrl.ko
 kernel/drivers/reset/reset-scmi.ko
-kernel/drivers/reset/reset-ti-sci.ko
 kernel/drivers/reset/reset-ti-syscon.ko
 kernel/drivers/reset/reset-uniphier.ko
 kernel/drivers/reset/reset-uniphier-glue.ko
@@ -1100,6 +1089,7 @@ kernel/drivers/rtc/rtc-efi.ko
 kernel/drivers/rtc/rtc-imx-sm-bbm.ko
 kernel/drivers/rtc/rtc-max77686.ko
 kernel/drivers/rtc/rtc-pl031.ko
+kernel/drivers/rtc/rtc-raspberrypi.ko
 kernel/drivers/rtc/rtc-s3c.ko
 kernel/drivers/rtc/rtc-s5m.ko
 kernel/drivers/rtc/rtc-tegra.ko
@@ -1141,6 +1131,7 @@ kernel/drivers/ptp/ptp_vmclock.ko
 kernel/drivers/power/reset/reboot-mode.ko
 kernel/drivers/power/reset/syscon-reboot-mode.ko
 kernel/drivers/power/sequencing/pwrseq-core.ko
+kernel/drivers/power/sequencing/pwrseq-renesas-pwrrdy.ko
 kernel/drivers/power/supply/bq27xxx_battery.ko
 kernel/drivers/power/supply/bq27xxx_battery_i2c.ko
 kernel/drivers/power/supply/cros_charge-control.ko
@@ -1252,7 +1243,6 @@ kernel/drivers/ufs/host/ufs-rockchip.ko
 kernel/drivers/firmware/arm_scpi.ko
 kernel/drivers/firmware/stratix10-svc.ko
 kernel/drivers/firmware/raspberrypi.ko
-kernel/drivers/firmware/ti_sci.ko
 kernel/drivers/firmware/arm_scmi/transports/scmi_transport_smc.ko
 kernel/drivers/firmware/arm_scmi/transports/scmi_transport_mailbox.ko
 kernel/drivers/firmware/arm_scmi/transports/scmi_transport_optee.ko
@@ -1334,6 +1324,7 @@ kernel/drivers/perf/hisilicon/hisi_uncore_cpa_pmu.ko
 kernel/drivers/perf/hisilicon/hisi_uncore_uc_pmu.ko
 kernel/drivers/perf/hisilicon/hisi_uncore_noc_pmu.ko
 kernel/drivers/perf/hisilicon/hisi_uncore_mn_pmu.ko
+kernel/drivers/perf/hisilicon/hisi_uncore_its_pmu.ko
 kernel/drivers/nvmem/layouts/fixed-layout.ko
 kernel/drivers/nvmem/nvmem-airoha-smc-efuses.ko
 kernel/drivers/nvmem/nvmem-bcm-ocotp.ko
@@ -1357,25 +1348,32 @@ kernel/drivers/interconnect/qcom/interconnect_qcom.ko
 kernel/drivers/interconnect/qcom/icc-bcm-voter.ko
 kernel/drivers/interconnect/qcom/qnoc-eliza.ko
 kernel/drivers/interconnect/qcom/qnoc-glymur.ko
+kernel/drivers/interconnect/qcom/qnoc-hawi.ko
 kernel/drivers/interconnect/qcom/qnoc-kaanapali.ko
 kernel/drivers/interconnect/qcom/qnoc-maili.ko
 kernel/drivers/interconnect/qcom/qnoc-milos.ko
 kernel/drivers/interconnect/qcom/qnoc-msm8953.ko
 kernel/drivers/interconnect/qcom/qnoc-msm8996.ko
+kernel/drivers/interconnect/qcom/qnoc-nord.ko
 kernel/drivers/interconnect/qcom/qnoc-qcm2290.ko
 kernel/drivers/interconnect/qcom/qnoc-qcs615.ko
 kernel/drivers/interconnect/qcom/qnoc-qcs8300.ko
 kernel/drivers/interconnect/qcom/qnoc-qdu1000.ko
 kernel/drivers/interconnect/qcom/icc-rpmh.ko
 kernel/drivers/interconnect/qcom/qnoc-sa8775p.ko
+kernel/drivers/interconnect/qcom/qnoc-sar2130p.ko
 kernel/drivers/interconnect/qcom/qnoc-sc7180.ko
 kernel/drivers/interconnect/qcom/qnoc-sc7280.ko
 kernel/drivers/interconnect/qcom/qnoc-sc8180x.ko
 kernel/drivers/interconnect/qcom/qnoc-sc8280xp.ko
+kernel/drivers/interconnect/qcom/qnoc-sdm660.ko
+kernel/drivers/interconnect/qcom/qnoc-sdm670.ko
 kernel/drivers/interconnect/qcom/qnoc-sdm845.ko
 kernel/drivers/interconnect/qcom/qnoc-sdx75.ko
+kernel/drivers/interconnect/qcom/qnoc-shikra.ko
 kernel/drivers/interconnect/qcom/qnoc-sm6115.ko
 kernel/drivers/interconnect/qcom/qnoc-sm6350.ko
+kernel/drivers/interconnect/qcom/qnoc-sm7150.ko
 kernel/drivers/interconnect/qcom/qnoc-sm8150.ko
 kernel/drivers/interconnect/qcom/qnoc-sm8250.ko
 kernel/drivers/interconnect/qcom/qnoc-sm8350.ko
